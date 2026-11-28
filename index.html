@@ -499,6 +499,11 @@ section{padding-block:112px 0}
      flow:["Instrument","Two vendors","Deploy with OIDC","SLO and alerts","Incident drill (next)"],
      s:["OpenTelemetry","New Relic","Datadog","Azure Container Instances","Terraform","GitHub Actions","OIDC","FastAPI","Redis","Trivy"],
      links:[{t:"SLO and alert evidence",u:"https://github.com/Subash-1507/aci-observability-pipeline/blob/main/docs/evidence/06-dashboards-slo-alerts.md"},{t:"Same trace in both vendors",u:"https://github.com/Subash-1507/aci-observability-pipeline/blob/main/docs/evidence/03-two-vendors.md"}]},
+    {t:"Serverless GraphQL Platform on AWS",r:["devops","cloud"],repo:"graphql-serverless-aws",featured:true,badge:"Featured · DevOps assessment, with video",
+     d:"Built for a mid-level DevOps assessment, with the infrastructure in Terraform. A React app sits in a private S3 bucket behind CloudFront. TypeScript Lambdas, deployed with the Serverless Framework, serve GraphQL queries, mutations and live subscriptions over WebSockets. A private GraphQL server runs on ECS Fargate with no public IP and no load balancer, and PostgreSQL runs on RDS in private subnets, TLS only. Every credential lives in Secrets Manager, and GitHub Actions deploys through OIDC with no AWS keys stored. Each stage is smoke-tested and rolls back automatically, which I proved by shipping a deliberately faulty release. CloudWatch alarms alert by email, and a single NAT gateway, Cloud Map and Fargate Spot keep the cost down.",
+     flow:["React on CloudFront","GraphQL on Lambda","Private Fargate server","RDS PostgreSQL","Auto rollback"],
+     s:["AWS Lambda","Serverless Framework","ECS Fargate","RDS PostgreSQL","CloudFront","Secrets Manager","Terraform","GitHub Actions","CloudWatch","TypeScript"],
+     links:[{t:"Video walkthrough",u:"https://www.loom.com/share/bfb5934be13a4c439996c33a3f1f5e2c"},{t:"Architecture",u:"https://github.com/Subash-1507/graphql-serverless-aws/blob/main/docs/architecture.svg"}]},
     {t:"Qwen LLM Chatbot on Kubernetes",r:["devops","cloud"],repo:"Qwen-Chatbot-Completed",
      d:"Two-tier chatbot (Flask frontend, Qwen2.5 backend) built into Docker images and deployed to Kubernetes with ClusterIP and NodePort services, resource limits and health probes. An HPA scales the backend from 1 to 3 replicas at 60% CPU.",
      s:["Docker","Kubernetes","HPA","Flask","Codespaces"]},
@@ -538,8 +543,8 @@ section{padding-block:112px 0}
      s:["AWS Lambda","Python"]}
   ];
   var S=[
-    {h:"Cloud platforms",r:["cloud","devops"],v:["AWS","EC2","VPC","CloudWatch","CloudTrail","AWS Backup","Lambda","Azure","VM Scale Sets","VNet / NSG","AKS","Entra ID","Key Vault","Workload Identity","Microsoft Fabric"]},
-    {h:"CI/CD & source control",r:["devops"],v:["Jenkins","GitHub Actions","Azure DevOps","Git","GitHub","Bitbucket","Webhooks","pre-commit","Branch protection"]},
+    {h:"Cloud platforms",r:["cloud","devops"],v:["AWS","EC2","VPC","CloudWatch","CloudTrail","AWS Backup","Lambda","ECS Fargate","RDS","CloudFront","API Gateway","Secrets Manager","Azure","VM Scale Sets","VNet / NSG","AKS","Entra ID","Key Vault","Workload Identity","Microsoft Fabric"]},
+    {h:"CI/CD & source control",r:["devops"],v:["Jenkins","GitHub Actions","Serverless Framework","Azure DevOps","Git","GitHub","Bitbucket","Webhooks","pre-commit","Branch protection"]},
     {h:"Containers & orchestration",r:["devops","cloud"],v:["Docker","Docker Compose","Kubernetes","HPA","Helm","ACR","Kustomize","Distroless images","Network policies","Pod Security Admission"]},
     {h:"Infrastructure as code & scripting",r:["devops","cloud"],v:["Terraform","ARM templates","YAML","Python","SQL","KQL"]},
     {h:"Monitoring & logging",r:["cloud","security","devops"],v:["OpenTelemetry","New Relic","Datadog","SLOs and error budgets","CloudWatch","CloudTrail","Splunk","Wazuh","Microsoft Sentinel","Log Analytics","Alerting"]},
