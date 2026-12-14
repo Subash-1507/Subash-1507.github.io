@@ -504,6 +504,11 @@ section{padding-block:112px 0}
      flow:["React on CloudFront","GraphQL on Lambda","Private Fargate server","RDS PostgreSQL","Auto rollback"],
      s:["AWS Lambda","Serverless Framework","ECS Fargate","RDS PostgreSQL","CloudFront","Secrets Manager","Terraform","GitHub Actions","CloudWatch","TypeScript"],
      links:[{t:"Video walkthrough",u:"https://www.loom.com/share/bfb5934be13a4c439996c33a3f1f5e2c"},{t:"Architecture",u:"https://github.com/Subash-1507/graphql-serverless-aws/blob/main/docs/architecture.svg"}]},
+    {t:"End-to-End CI/CD on Azure DevOps",r:["devops","cloud","security"],repo:"Diabetes_prognasticator-upon-container",branch:"azure-devops",featured:true,badge:"Featured · Azure DevOps assessment",
+     d:"Built for a DevOps assessment. I took my own Flask and scikit-learn app, recorded how bad it was, then fixed it through a four-stage Azure Pipeline: flake8 and 13 unit tests, a custom SonarQube quality gate and Terraform checks; a Trivy gate that stops any fixable HIGH or CRITICAL CVE before the image reaches Azure Container Registry; an approval-gated deploy to an Azure VM built with Terraform; and Prometheus and Grafana, which the pipeline checks are up. Critical CVEs went from 6 to 0, fixable HIGH and CRITICAL findings from 62 to 0, the image from 1.29 GB to 0.43 GB and test coverage from 0% to 98%, and the quality gate now passes. Every failure and fix stays in the run history, including a deliberate 401 from a missing secret mapping.",
+     flow:["Tests and lint","SonarQube gate","Trivy gate","Approved deploy","Monitoring check"],
+     s:["Azure DevOps","Azure Pipelines","Terraform","Azure VM","ACR","Docker","SonarQube","Trivy","Prometheus","Grafana"],
+     links:[{t:"Before and after results",u:"https://github.com/Subash-1507/Diabetes_prognasticator-upon-container/blob/azure-devops/README.md#results-at-a-glance"},{t:"Pipeline failures and fixes",u:"https://github.com/Subash-1507/Diabetes_prognasticator-upon-container/blob/azure-devops/README.md#issues-and-troubleshooting"}]},
     {t:"Qwen LLM Chatbot on Kubernetes",r:["devops","cloud"],repo:"Qwen-Chatbot-Completed",
      d:"Two-tier chatbot (Flask frontend, Qwen2.5 backend) built into Docker images and deployed to Kubernetes with ClusterIP and NodePort services, resource limits and health probes. An HPA scales the backend from 1 to 3 replicas at 60% CPU.",
      s:["Docker","Kubernetes","HPA","Flask","Codespaces"]},
@@ -544,10 +549,10 @@ section{padding-block:112px 0}
   ];
   var S=[
     {h:"Cloud platforms",r:["cloud","devops"],v:["AWS","EC2","VPC","CloudWatch","CloudTrail","AWS Backup","Lambda","ECS Fargate","RDS","CloudFront","API Gateway","Secrets Manager","Azure","VM Scale Sets","VNet / NSG","AKS","Entra ID","Key Vault","Workload Identity","Microsoft Fabric"]},
-    {h:"CI/CD & source control",r:["devops"],v:["Jenkins","GitHub Actions","Serverless Framework","Azure DevOps","Git","GitHub","Bitbucket","Webhooks","pre-commit","Branch protection"]},
+    {h:"CI/CD & source control",r:["devops"],v:["Jenkins","GitHub Actions","Serverless Framework","Azure DevOps","Azure Pipelines","Git","GitHub","Bitbucket","Webhooks","pre-commit","Branch protection"]},
     {h:"Containers & orchestration",r:["devops","cloud"],v:["Docker","Docker Compose","Kubernetes","HPA","Helm","ACR","Kustomize","Distroless images","Network policies","Pod Security Admission"]},
     {h:"Infrastructure as code & scripting",r:["devops","cloud"],v:["Terraform","ARM templates","YAML","Python","SQL","KQL"]},
-    {h:"Monitoring & logging",r:["cloud","security","devops"],v:["OpenTelemetry","New Relic","Datadog","SLOs and error budgets","CloudWatch","CloudTrail","Splunk","Wazuh","Microsoft Sentinel","Log Analytics","Alerting"]},
+    {h:"Monitoring & logging",r:["cloud","security","devops"],v:["OpenTelemetry","New Relic","Datadog","SLOs and error budgets","CloudWatch","CloudTrail","Prometheus","Grafana","Splunk","Wazuh","Microsoft Sentinel","Log Analytics","Alerting"]},
     {h:"Cloud operations",r:["cloud"],v:["Incident troubleshooting","Root cause analysis","Backup & DR","Cost optimization","Patch management","SSL certificates"]},
     {h:"Security",r:["security"],v:["Snort IDS","Nessus","OpenVAS","ModSecurity WAF","OWASP Top 10","Burp Suite","Wireshark","SonarQube Cloud","Checkov","Trivy","Gitleaks","Syft SBOM","Azure Policy / Gatekeeper","Defender for Containers","SAST","IAM / RBAC","Supply-chain security"]},
     {h:"Linux & networking",r:["cloud","security","devops"],v:["Ubuntu","RHEL / SELinux","Kali","Nginx","Apache","TCP/IP","DNS","NAT","Subnetting"]}
@@ -563,7 +568,7 @@ section{padding-block:112px 0}
       (p.flow?'<div class="flow">'+p.flow.map(function(f){return "<span>"+f+"</span>";}).join("<em>→</em>")+'</div>':'')+
       '<p>'+esc(p.d)+'</p>'+
       '<div class="stack">'+p.s.map(function(s){return "<span>"+esc(s)+"</span>";}).join("")+'</div>'+
-      '<div class="card-links"><a class="repo" href="'+GH+p.repo+'" target="_blank" rel="noopener"><span>'+esc(p.repo)+'</span>'+ARROW+'</a>'+
+      '<div class="card-links"><a class="repo" href="'+GH+p.repo+(p.branch?'/tree/'+p.branch:'')+'" target="_blank" rel="noopener"><span>'+esc(p.repo)+(p.branch?' ('+esc(p.branch)+' branch)':'')+'</span>'+ARROW+'</a>'+
       (p.links?p.links.map(function(l){return '<a class="repo" href="'+l.u+'" target="_blank" rel="noopener"><span>'+esc(l.t)+'</span>'+ARROW+'</a>';}).join(""):"")+'</div>'+
     '</article>';
   }).join("");
