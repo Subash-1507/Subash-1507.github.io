@@ -200,6 +200,17 @@ section{padding-block:112px 0}
 .pub p{max-width:80ch}
 .edu h3{font-size:1.3rem}
 
+/* Architecture diagrams */
+.arch{display:grid;gap:14px}
+.arch-fig{margin:0;min-height:0;align-content:start;gap:22px}
+.arch-img{display:block;background:#fff;border-radius:12px;padding:10px;border:1px solid var(--line-2);transition:border-color .2s}
+.arch-img:hover,.arch-img:focus-visible{border-color:var(--accent)}
+.arch-img img{display:block;width:100%;height:auto;border-radius:6px}
+.arch-fig figcaption{display:grid;gap:12px}
+.arch-fig h3{font-size:1.3rem;line-height:1.2}
+.tile.arch-fig p{max-width:80ch}
+@media (max-width:520px){.arch-img{padding:6px;border-radius:10px}}
+
 /* Contact */
 .contact{margin-top:112px;border-top:1px solid var(--line);position:relative;overflow:hidden}
 .contact .wrap{padding-block:96px 64px;display:grid;gap:28px;position:relative;z-index:1}
@@ -280,6 +291,7 @@ section{padding-block:112px 0}
     <a class="l" href="#work">Work</a>
     <a class="l" href="#projects">Projects</a>
     <a class="l" href="#skills">Skills</a>
+    <a class="l" href="#architecture">Architecture</a>
     <a class="l" href="#contact">Contact</a>
     <button class="pill-btn copy" type="button" data-copy="bosemrgn@gmail.com">Copy email</button>
   </div>
@@ -444,6 +456,32 @@ section{padding-block:112px 0}
         <h3>B.Tech, Electronics and Communication</h3>
         <p>Karunya Institute of Technology and Sciences.</p>
       </div>
+    </div>
+  </section>
+  <section id="architecture" class="wrap" aria-labelledby="arch-h">
+    <div class="sh">
+      <div class="sh-l"><span class="label">Diagrams</span><h2 id="arch-h">Architectures I built</h2></div>
+      <p class="side">Systems I designed, deployed, tested and tore down. Open a diagram to see it full size.</p>
+    </div>
+    <div class="arch">
+      <figure class="tile arch-fig">
+        <a class="arch-img" href="assets/architecture/graphql-serverless-aws.webp" target="_blank" rel="noopener" aria-label="Open the Serverless GraphQL Platform on AWS diagram full size"><img src="assets/architecture/graphql-serverless-aws.webp" width="1600" height="1010" loading="lazy" decoding="async" alt="Architecture of the serverless GraphQL platform on AWS: CloudFront and a private S3 bucket, API Gateway HTTP and WebSocket APIs, Lambda functions and a private GraphQL server on ECS Fargate in private subnets, RDS PostgreSQL, Secrets Manager, DynamoDB, CloudWatch alarms to SNS email, and a GitHub Actions pipeline that signs in to AWS with OIDC."></a>
+        <figcaption>
+          <span class="label">AWS · Terraform · GitHub Actions</span>
+          <h3>Serverless GraphQL Platform on AWS</h3>
+          <p>A React app on a private S3 bucket behind CloudFront, GraphQL on Lambda with live WebSocket subscriptions, a private GraphQL server on ECS Fargate and RDS PostgreSQL in private subnets. GitHub Actions deploys through OIDC with no stored keys, and every stage rolls back automatically.</p>
+          <div class="card-links"><a class="repo" href="https://github.com/Subash-1507/graphql-serverless-aws" target="_blank" rel="noopener"><span>graphql-serverless-aws</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4M9 3V8" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></a><a class="repo" href="assets/architecture/graphql-serverless-aws.webp" target="_blank" rel="noopener"><span>Open full size</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4M9 3V8" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></a></div>
+        </figcaption>
+      </figure>
+      <figure class="tile arch-fig">
+        <a class="arch-img" href="assets/architecture/azure-devops-cicd.webp" target="_blank" rel="noopener" aria-label="Open the End-to-End CI/CD on Azure DevOps diagram full size"><img src="assets/architecture/azure-devops-cicd.webp" width="2000" height="1291" loading="lazy" decoding="async" alt="Architecture of the Azure DevOps CI/CD pipeline: Azure Repos and Azure Pipelines with a variable group and an approval-gated production environment, four stages (CI, container, deploy, monitoring) on a self-hosted agent, and an Azure VM built with Terraform that runs the app, SonarQube, Prometheus, Grafana and node-exporter, with images in Azure Container Registry."></a>
+        <figcaption>
+          <span class="label">Azure DevOps · Terraform · Monitoring</span>
+          <h3>End-to-End CI/CD on Azure DevOps</h3>
+          <p>Azure Repos and Azure Pipelines lint, test and scan a Flask app, then deploy it after a manual approval to an Azure VM built with Terraform. SonarQube and Trivy gate every release, and Prometheus and Grafana monitor the running app.</p>
+          <div class="card-links"><a class="repo" href="https://github.com/Subash-1507/Diabetes_prognasticator-upon-container/tree/azure-devops" target="_blank" rel="noopener"><span>Diabetes_prognasticator-upon-container (azure-devops branch)</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4M9 3V8" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></a><a class="repo" href="assets/architecture/azure-devops-cicd.webp" target="_blank" rel="noopener"><span>Open full size</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4M9 3V8" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></a></div>
+        </figcaption>
+      </figure>
     </div>
   </section>
 </main>
